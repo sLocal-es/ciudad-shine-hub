@@ -1,6 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import { track } from "@/lib/track";
+import { getAttributionText, track } from "@/lib/track";
 
 const inputStyle: React.CSSProperties = {
   background: "rgba(255,255,255,0.07)",
@@ -37,6 +37,7 @@ const CityHeroAuditForm = ({ ciudad }: Props) => {
         "template_1ryowc9",
         {
           form_type: `auditoria_${ciudad.toLowerCase()}_hero`,
+          origen: getAttributionText(),
           from_name: form.nombre,
           from_email: form.email,
           phone: form.telefono,

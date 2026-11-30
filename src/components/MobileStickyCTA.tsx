@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { track } from "@/lib/track";
 
 /** Barra CTA fija solo en móvil; aparece tras 600px de scroll. Oculta en /contacto. */
@@ -28,6 +28,15 @@ const MobileStickyCTA = () => {
         >
           Solicitar auditoría gratuita
         </Link>
+        <a
+          href="tel:+34644147310"
+          onClick={() => track("phone_click", { phone_location: "sticky_movil" })}
+          tabIndex={visible ? 0 : -1}
+          aria-label="Llamar"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-primary"
+        >
+          <Phone className="h-5 w-5" aria-hidden />
+        </a>
         <a
           href="https://wa.me/34644147310"
           onClick={() => track("whatsapp_click", { whatsapp_location: "sticky_movil" })}

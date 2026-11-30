@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@/lib/router-compat";
 import emailjs from "@emailjs/browser";
-import { track } from "@/lib/track";
+import { getAttributionText, track } from "@/lib/track";
 import SEOHead from "@/components/SEOHead";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import FAQSection from "@/components/FAQSection";
@@ -59,6 +59,7 @@ const AuditForm = () => {
         "template_1ryowc9",
         {
           form_type: "auditoria_blog_seo_local_estrategia",
+          origen: getAttributionText(),
           from_name: form.nombre,
           from_email: form.email,
           business: form.negocio,

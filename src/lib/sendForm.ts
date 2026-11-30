@@ -1,6 +1,6 @@
 import emailjs from "@emailjs/browser";
 import { EMAILJS_CONFIG } from "./emailjs";
-import { track } from "./track";
+import { getAttributionText, track } from "./track";
 
 export interface SendFormPayload {
   form_type: string;
@@ -27,6 +27,7 @@ export async function sendForm(payload: SendFormPayload) {
     sector: payload.sector ?? "",
     city: payload.city ?? "",
     message: payload.message ?? "",
+    origen: getAttributionText(),
   };
 
   const result = await emailjs.send(

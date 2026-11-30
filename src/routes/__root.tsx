@@ -14,7 +14,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { organizationNode } from "@/lib/citySchema";
-import { isInternal, isProdHost, syncInternalFlag } from "@/lib/track";
+import { captureAttribution, isInternal, isProdHost, syncInternalFlag, track } from "@/lib/track";
 
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
@@ -56,9 +56,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function AnalyticsScripts() {
+  const locationKey = useRouterState({
+    select: (s) => s.location.pathname + s.location.searchStr,
+  });
+
+  useEffect(() => {
+    captureAttribution();
+  }, [locationKey]);
+
   useEffect(() => {
     syncInternalFlag();
-    if (!isProdHost()) return;
+    captureAttribution();
+    if (!isProdHost()) return undefined;
 
     const internal = isInternal();
     window.dataLayer = window.dataLayer || [];
@@ -85,6 +94,28 @@ function AnalyticsScripts() {
       `;
       document.head.appendChild(clarityScript);
     }
+
+    // Clics en cualquier enlace que lleve a /contacto (no interfiere con la navegación).
+    const onClick = (event: MouseEvent) => {
+      try {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const a = target.closest<HTMLAnchorElement>("a[href]");
+        if (!a) return;
+        const url = new URL(a.href, window.location.href);
+        if (url.origin !== window.location.origin || url.pathname !== "/contacto") return;
+        const text = (a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 100);
+        const cta_text = text || a.getAttribute("aria-label") || "sin texto";
+        const cta_section =
+          a.closest("section")?.id ||
+          (a.closest("nav, header") ? "nav" : a.closest("footer") ? "footer" : "-");
+        track("cta_click", { cta_text, cta_section });
+      } catch {
+        // la medición nunca debe romper un clic
+      }
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 
   return null;
