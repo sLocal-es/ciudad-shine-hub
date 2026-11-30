@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
+import { track } from "@/lib/track";
 
 /** Barra CTA fija solo en móvil; aparece tras 600px de scroll. Oculta en /contacto. */
 const MobileStickyCTA = () => {
@@ -29,6 +30,7 @@ const MobileStickyCTA = () => {
         </Link>
         <a
           href="https://wa.me/34644147310"
+          onClick={() => track("whatsapp_click", { whatsapp_location: "sticky_movil" })}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={visible ? 0 : -1}

@@ -4,6 +4,7 @@ import { z } from "zod";
 import SEOHead from "@/components/SEOHead";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import { sendForm } from "@/lib/sendForm";
+import { track } from "@/lib/track";
 import { useToast } from "@/hooks/use-toast";
 import { seoLocalCities } from "@/data/seoLocalCities";
 import { RevealScope } from "@/components/Reveal";
@@ -153,6 +154,7 @@ const Contacto = () => {
               </a>
               <a
                 href="mailto:info@slocal.es"
+                onClick={() => track("email_click")}
                 className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] px-6 py-3.5 font-heading text-[15px] font-medium text-black hover:border-[#D1D5DB] transition"
               >
                 info@slocal.es
@@ -211,6 +213,7 @@ const Contacto = () => {
                 {/* CTA WhatsApp */}
                 <a
                   href={WHATSAPP_URL}
+                  onClick={() => track("whatsapp_click", { whatsapp_location: "contacto_principal" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group mt-9 flex items-center justify-between gap-4 rounded-2xl bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_0_2px_hsl(var(--primary)/0.35),0_18px_60px_-10px_hsl(var(--primary)/0.65)]"
@@ -381,6 +384,7 @@ const Contacto = () => {
             <p className="font-heading text-xl md:text-2xl font-semibold text-white">¿Prefieres hablar directamente?</p>
             <a
               href={WHATSAPP_URL}
+              onClick={() => track("whatsapp_click", { whatsapp_location: "contacto_final" })}
               target="_blank"
               rel="noopener noreferrer"
               className="group/cta inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-heading font-medium text-primary transition-[transform,background-color] duration-200 hover:scale-[1.03] hover:bg-white/90 shrink-0"

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@/lib/router-compat";
 import emailjs from "@emailjs/browser";
+import { track } from "@/lib/track";
 import SEOHead from "@/components/SEOHead";
 import BreadcrumbNav from "@/components/BreadcrumbNav";
 import FAQSection from "@/components/FAQSection";
@@ -69,6 +70,7 @@ const AuditForm = () => {
         },
         { publicKey: "1cwUJ3NQK_iwLaJLD" },
       );
+      track("generate_lead", { form_location: "auditoria_blog_seo_local_estrategia" });
       setStatus("ok");
     } catch (err) {
       console.error(err);

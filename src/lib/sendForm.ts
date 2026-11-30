@@ -1,5 +1,6 @@
 import emailjs from "@emailjs/browser";
 import { EMAILJS_CONFIG } from "./emailjs";
+import { track } from "./track";
 
 export interface SendFormPayload {
   form_type: string;
@@ -28,10 +29,12 @@ export async function sendForm(payload: SendFormPayload) {
     message: payload.message ?? "",
   };
 
-  return emailjs.send(
+  const result = await emailjs.send(
     EMAILJS_CONFIG.serviceId,
     EMAILJS_CONFIG.templateId,
     params,
     { publicKey: EMAILJS_CONFIG.publicKey },
   );
+  track("generate_lead", { form_location: payload.form_type });
+  return result;
 }

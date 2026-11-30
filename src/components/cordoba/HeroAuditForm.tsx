@@ -1,5 +1,6 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { track } from "@/lib/track";
 
 const inputStyle: React.CSSProperties = {
   background: "rgba(255,255,255,0.07)",
@@ -43,6 +44,7 @@ const HeroAuditForm = () => {
         },
         { publicKey: "1cwUJ3NQK_iwLaJLD" },
       );
+      track("generate_lead", { form_location: "auditoria_cordoba_hero" });
       setDone(true);
     } catch (err) {
       console.error(err);

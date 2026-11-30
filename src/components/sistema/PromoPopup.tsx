@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import { track } from "@/lib/track";
 
 const STORAGE_KEY = "slocal_promo_popup_dismissed_apr_28";
 
@@ -55,6 +56,7 @@ export default function PromoPopup() {
 
         <a
           href="https://wa.me/34644147310"
+          onClick={() => track("whatsapp_click", { whatsapp_location: "promo_popup" })}
           className="block w-full text-center bg-primary text-primary-foreground font-heading font-medium py-4 rounded-lg hover:bg-primary/90 transition-colors mb-3"
         >
           Quiero aprovechar este precio →

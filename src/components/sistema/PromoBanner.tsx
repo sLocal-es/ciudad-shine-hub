@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
+import { track } from "@/lib/track";
 
 const STORAGE_KEY = "slocal_promo_banner_dismissed_apr_28";
 
@@ -25,6 +26,7 @@ export default function PromoBanner() {
         </span>
         <a
           href="https://wa.me/34644147310"
+          onClick={() => track("whatsapp_click", { whatsapp_location: "promo_banner" })}
           className="underline font-medium hover:opacity-80 transition-opacity whitespace-nowrap"
         >
           Quiero este precio →

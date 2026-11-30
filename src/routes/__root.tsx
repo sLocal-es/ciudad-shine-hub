@@ -14,6 +14,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { organizationNode } from "@/lib/citySchema";
+import { isInternal, isProdHost, syncInternalFlag } from "@/lib/track";
 
 import "@fontsource-variable/dm-sans/index.css";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
@@ -56,25 +57,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function AnalyticsScripts() {
   useEffect(() => {
-    if (!document.getElementById("ga-script")) {
-      const gaScript = document.createElement("script");
-      gaScript.async = true;
-      gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-FM0CL24HP8";
-      gaScript.id = "ga-script";
-      document.head.appendChild(gaScript);
+    syncInternalFlag();
+    if (!isProdHost()) return;
 
-      const gaConfig = document.createElement("script");
-      gaConfig.id = "ga-config";
-      gaConfig.innerHTML = `
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-FM0CL24HP8');
-      `;
-      document.head.appendChild(gaConfig);
+    const internal = isInternal();
+    window.dataLayer = window.dataLayer || [];
+    if (internal) window.dataLayer.push({ traffic_type: "internal" });
+
+    if (!document.getElementById("gtm-script")) {
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      const gtmScript = document.createElement("script");
+      gtmScript.async = true;
+      gtmScript.src = "https://www.googletagmanager.com/gtm.js?id=GTM-NLDTNF3W";
+      gtmScript.id = "gtm-script";
+      document.head.appendChild(gtmScript);
     }
 
-    if (!document.getElementById("clarity-script")) {
+    if (!internal && !document.getElementById("clarity-script")) {
       const clarityScript = document.createElement("script");
       clarityScript.id = "clarity-script";
       clarityScript.innerHTML = `

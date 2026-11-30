@@ -1,4 +1,5 @@
 import SEOHead from "@/components/SEOHead";
+import { track } from "@/lib/track";
 import ResultadosSection from "@/components/ResultadosSection";
 import {
   Accordion,
@@ -27,6 +28,7 @@ const Sistema = () => {
         </div>
         <a
           href={WA_URL}
+          onClick={() => track("whatsapp_click", { whatsapp_location: "sistema" })}
           className="text-dark-fg/60 text-sm hover:text-dark-fg transition-colors"
         >
           💬 WhatsApp
@@ -48,6 +50,7 @@ const Sistema = () => {
           </p>
           <a
             href={WA_URL}
+            onClick={() => track("whatsapp_click", { whatsapp_location: "sistema" })}
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-heading font-medium px-8 py-4 rounded-lg hover:bg-primary/90 transition-all"
           >
             💬 Escríbeme por WhatsApp
@@ -157,6 +160,7 @@ const Sistema = () => {
           </p>
           <a
             href={WA_URL}
+            onClick={() => track("whatsapp_click", { whatsapp_location: "sistema" })}
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground font-heading font-medium px-8 py-4 rounded-lg hover:bg-primary/90 transition-all"
           >
             💬 Quiero saber más por WhatsApp
@@ -206,6 +210,7 @@ const Sistema = () => {
             </p>
             <a
               href={WA_URL}
+              onClick={() => track("whatsapp_click", { whatsapp_location: "sistema" })}
               className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-heading font-medium px-8 py-4 rounded-lg hover:bg-primary/90 transition-all w-full max-w-sm mb-3"
             >
               💬 Escríbeme por WhatsApp
